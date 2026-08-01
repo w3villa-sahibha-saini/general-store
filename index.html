@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The General Store — Full Inventory</title>
+  <meta name="description" content="A product catalog browser built on the DummyJSON products API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="storefront">
+    <div class="storefront-inner">
+      <h1 class="sign">The General Store</h1>
+      <p class="sign-sub">everything on the shelves, one ledger at a time</p>
+    </div>
+  </header>
+
+  <main class="counter">
+    <div class="controls">
+      <div class="control search">
+        <label for="searchInput">Search the shelves</label>
+        <input id="searchInput" type="text" placeholder="title or brand…" autocomplete="off" />
+      </div>
+      <div class="control sort">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="default">Shelf order</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating-desc">Rating: best first</option>
+          <option value="discount-desc">Biggest markdown</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chip-row" id="categoryChips" aria-label="Filter by category">
+      <!-- category chips injected here -->
+    </div>
+
+    <p class="tally" id="tally" aria-live="polite"></p>
+
+    <div class="status-board" id="statusBoard"></div>
+
+    <div class="shelf-grid" id="shelfGrid"></div>
+
+    <div class="load-more-wrap">
+      <button id="loadMoreBtn" class="load-more" type="button" hidden>Restock shelf (load more)</button>
+    </div>
+  </main>
+
+  <footer class="ledger-footer">
+    Inventory data from <a href="https://dummyjson.com/products" target="_blank" rel="noopener">dummyjson.com</a> — a free, fake-store API for testing.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
